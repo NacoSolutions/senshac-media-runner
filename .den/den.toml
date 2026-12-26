@@ -1,0 +1,27 @@
+include = ["/workspace/common/main"]
+
+# bun is already provided by the common den (nx.bun).
+packages = [
+  "nx.act",
+  "nx.bash",
+  "nx.cacert",
+  "nx.coreutils",
+  "nx.ffmpeg",
+  "nx.findutils",
+  "nx.gcc",
+  "nx.glibc",
+  "nx.gnugrep",
+  "nx.python313Packages.fonttools",
+  "nx.python313Packages.brotli",
+  "nx.unzip",
+]
+
+[env]
+NODE_ENV = "development"
+
+[hooks]
+on_enter = '''
+export PATH="$PWD/scripts:$PATH"
+GCC_RUNTIME_LIB="$(dirname "$(gcc -print-file-name=libstdc++.so.6)")"
+export LD_LIBRARY_PATH="$GCC_RUNTIME_LIB${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+'''
