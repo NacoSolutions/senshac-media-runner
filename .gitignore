@@ -6,3 +6,5 @@ result
 .devenv/
 .engram/
 .direnv/
+.den/.cache
+.den/.gc-root
