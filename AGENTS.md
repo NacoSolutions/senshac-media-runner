@@ -30,6 +30,7 @@ verified digest; never change a checked-in consumer to `latest`.
 - Run the focused configuration or documentation validation for guidance changes.
 - Run `bun test && bun run typecheck` before handoff; build and test image changes locally before publishing.
 - Consumers must pin a verified image digest. Never use `latest` in checked-in workflow or consumer configuration.
+- Change dependencies with Bun (`bun add` / `bun remove`), commit the updated `bun.lock`, and run `bun run typecheck` after any dependency change. CI installs with `bun install --frozen-lockfile`.
 
 ## Repository-local skills
 
@@ -38,13 +39,10 @@ Use these concise skills for the matching work surface:
 | Skill | Use when |
 | --- | --- |
 | [`senshac-agent-principles`](.agents/skills/senshac-agent-principles/SKILL.md) | Every task; apply the portable principles for direct, specific, positive, defensive, gentle, token-efficient work. |
-| [`git-workflow`](.agents/skills/git-workflow/SKILL.md) | Starting, reviewing, committing, or handing off any change. |
 | [`terrarium-triage`](.agents/skills/terrarium-triage/SKILL.md) | Select one owned, unblocked Seed from the canonical Senshac graph before implementation. |
 | [`media-runner-operations`](.agents/skills/media-runner-operations/SKILL.md) | Process, transfer, validate, or publish media-runner images and outputs. |
 | [`terrarium-triage`](.agents/skills/terrarium-triage/SKILL.md) | Select one owned, unblocked Seed from the canonical Senshac graph before implementation. |
 | [`security-review`](.agents/skills/security-review/SKILL.md) | Reviewing runner boundaries, credentials, mounts, digests, or transfer guidance. |
-| [`dependency-hygiene`](.agents/skills/dependency-hygiene/SKILL.md) | Evaluating dependency or lockfile changes, especially when the task should remain dependency-free. |
-| [`verification-before-completion`](.agents/skills/verification-before-completion/SKILL.md) | Before completion; run bounded docs/config checks, quality gates, tracker health, and final diff checks. |
 | [`bounded-warren-task`](.agents/skills/bounded-warren-task/SKILL.md) | Any focused Warren task that needs explicit scope and a clean handoff. |
 
 ## Portable rules and CLI skills
@@ -52,9 +50,8 @@ Use these concise skills for the matching work surface:
 Load `.agents/rules/` for Caveman ultra, direct execution, positive phrasing,
 defense in depth, gentle coding, token economy, and llm-shorthand. Load
 `instruction-specificity.md` when authoring agent guidance. Use the local
-`seeds-cli`, `mulch-cli`, `warren-operations`, and
-`verification-before-completion` skills for tracker, expertise, Warren, and
-completion work. Load role-specific skills for the implementation surface.
+`seeds-cli`, `mulch-cli`, and `warren-operations` skills for tracker,
+expertise, and Warren work. Load role-specific skills for the implementation surface.
 
 ## Agent skills
 
