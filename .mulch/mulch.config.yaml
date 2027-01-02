@@ -1,6 +1,6 @@
 version: '1'
 domains:
-  media-runner: {}
+  - media-runner
 governance:
   max_entries: 100
   warn_entries: 150
