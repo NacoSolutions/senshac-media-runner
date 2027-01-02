@@ -19,11 +19,11 @@ verified digest; never change a checked-in consumer to `latest`.
 
 ## Seeds and Mulch
 
-- Start work with `sd prime` for tracker context, then use `sd ready` for unblocked work; do not mutate tracker state for documentation-only work unless requested.
-- Capture durable project knowledge with `ml record <domain> --type <type> "..."`; run `ml prime` before and during work when existing expertise may apply.
+- Start work with `seeds prime` for tracker context, then use `seeds ready` for unblocked work; do not mutate tracker state for documentation-only work unless requested.
+- Capture durable project knowledge with `mulch record <domain> --type <type> "..."`; run `mulch prime` before and during work when existing expertise may apply.
 - Keep `.seeds/`, `.mulch/`, and `.gitattributes` changes in the same commit as related setup or workflow changes.
-- On onboarding, run `sd prime`, `sd ready`, and `ml prime --all`; create a focused local Seed before implementation when tracker changes are in scope.
-- Before handoff, run `sd doctor` and `ml validate`; record durable media-runner conventions with `ml record media-runner` when new reusable knowledge was discovered.
+- On onboarding, run `seeds prime`, `seeds ready`, and `mulch prime --all`; create a focused local Seed before implementation when tracker changes are in scope.
+- Before handoff, run `seeds doctor` and `mulch validate`; record durable media-runner conventions with `mulch record media-runner` when new reusable knowledge was discovered.
 
 ## Validation and publication
 
@@ -46,19 +46,19 @@ Use these concise skills for the matching work surface:
 
 Load `.agents/rules/` for Caveman ultra, direct execution, positive phrasing,
 defense in depth, gentle coding, token economy, and llm-shorthand. Load
-`instruction-specificity.md` when authoring agent guidance. Use the `sd` and `ml` CLIs
+`instruction-specificity.md` when authoring agent guidance. Use the `seeds` and `mulch` CLIs
 directly for tracker and expertise work. Load role-specific skills for the implementation surface.
 
 ## Agent skills
 
 ### Issue tracker
 
-Issues, specs, and plans are tracked git-natively in Seeds (`sd`, `.seeds/`), analyzed and prioritized across dependency graphs with Terrarium (`tr` / `terrarium`), and paired with Mulch (`ml`, `.mulch/`) for structured expertise, decisions, and outcomes. See `docs/agents/issue-tracker.md`.
+Issues, specs, and plans are tracked git-natively in Seeds (`seeds`, `.seeds/`), analyzed and prioritized across dependency graphs with Terrarium (`terrarium`), and paired with Mulch (`mulch`, `.mulch/`) for structured expertise, decisions, and outcomes. See `docs/agents/issue-tracker.md`.
 
 ### Triage labels
 
-Default five-role triage label vocabulary (`needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`) applied via `sd label` and ranked with `tr triage` / `tr priority`. See `docs/agents/triage-labels.md`.
+Default five-role triage label vocabulary (`needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`) applied via `seeds label` and ranked with `terrarium triage` / `terrarium priority`. See `docs/agents/triage-labels.md`.
 
 ### Domain docs
 
-Single-context layout (`GLOSSARY.md` + `docs/adr/` at the repo root), paired with Mulch (`ml prime` / `ml query` / `ml record`) for structured conventions and decisions. See `docs/agents/domain.md`.
+Single-context layout (`GLOSSARY.md` + `docs/adr/` at the repo root), paired with Mulch (`mulch prime` / `mulch query` / `mulch record`) for structured conventions and decisions. See `docs/agents/domain.md`.
