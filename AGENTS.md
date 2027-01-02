@@ -15,7 +15,7 @@ verified digest; never change a checked-in consumer to `latest`.
 - Read `docs/media-runner-contract.md` before changing behavior, and preserve the ownership boundary described there.
 - Do not change Astro/content, scheduling, or canonical tracker concerns in this repository.
 - Preserve tracker state and `.seeds/issues.jsonl` unless the task explicitly requests tracker work.
-- Use the positive bounded-task workflow in `.agents/skills/bounded-warren-task/SKILL.md`: limit the file set, validate the requested surface, inspect the diff, and commit the result.
+- Keep each task bounded: limit the file set, validate the requested surface, inspect the diff, and commit the result.
 
 ## Seeds and Mulch
 
@@ -39,19 +39,15 @@ Use these concise skills for the matching work surface:
 | Skill | Use when |
 | --- | --- |
 | [`senshac-agent-principles`](.agents/skills/senshac-agent-principles/SKILL.md) | Every task; apply the portable principles for direct, specific, positive, defensive, gentle, token-efficient work. |
-| [`terrarium-triage`](.agents/skills/terrarium-triage/SKILL.md) | Select one owned, unblocked Seed from the canonical Senshac graph before implementation. |
 | [`media-runner-operations`](.agents/skills/media-runner-operations/SKILL.md) | Process, transfer, validate, or publish media-runner images and outputs. |
-| [`terrarium-triage`](.agents/skills/terrarium-triage/SKILL.md) | Select one owned, unblocked Seed from the canonical Senshac graph before implementation. |
 | [`security-review`](.agents/skills/security-review/SKILL.md) | Reviewing runner boundaries, credentials, mounts, digests, or transfer guidance. |
-| [`bounded-warren-task`](.agents/skills/bounded-warren-task/SKILL.md) | Any focused Warren task that needs explicit scope and a clean handoff. |
 
 ## Portable rules and CLI skills
 
 Load `.agents/rules/` for Caveman ultra, direct execution, positive phrasing,
 defense in depth, gentle coding, token economy, and llm-shorthand. Load
-`instruction-specificity.md` when authoring agent guidance. Use the local
-`seeds-cli`, `mulch-cli`, and `warren-operations` skills for tracker,
-expertise, and Warren work. Load role-specific skills for the implementation surface.
+`instruction-specificity.md` when authoring agent guidance. Use the `sd` and `ml` CLIs
+directly for tracker and expertise work. Load role-specific skills for the implementation surface.
 
 ## Agent skills
 
